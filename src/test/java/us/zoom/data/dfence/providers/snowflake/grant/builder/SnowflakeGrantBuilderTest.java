@@ -67,8 +67,8 @@ class SnowflakeGrantBuilderTest {
     }
 
     @Test
-    void cortexSearchServiceDirectUsageAndOperate() {
-        for (String privilege : List.of("USAGE", "OPERATE")) {
+    void cortexSearchServiceDirectPrivileges() {
+        for (String privilege : List.of("USAGE", "OPERATE", "MONITOR")) {
             SnowflakeGrantModel grant = new SnowflakeGrantModel(privilege, "CORTEX_SEARCH_SERVICE",
                     "MOCK_DB.MOCK_SCHEMA.SEARCH_SERVICE", "ROLE", "MOCK_ROLE", false, false, false);
             assertEquals(List.of("GRANT " + privilege + " ON CORTEX SEARCH SERVICE "
@@ -84,6 +84,24 @@ class SnowflakeGrantBuilderTest {
         assertEquals(List.of("GRANT OWNERSHIP ON CORTEX SEARCH SERVICE "
                         + "\"MOCK_DB\".\"MOCK_SCHEMA\".\"SEARCH_SERVICE\" TO ROLE MOCK_ROLE COPY CURRENT GRANTS;"),
                 SnowflakeGrantBuilder.fromGrant(grant).getGrantStatements());
+    }
+
+    @Test
+    void cortexSearchServiceFutureMonitor() {
+        SnowflakeGrantModel grant = new SnowflakeGrantModel("MONITOR", "CORTEX_SEARCH_SERVICE",
+                "MOCK_DB.MOCK_SCHEMA.<CORTEX_SEARCH_SERVICE>", "ROLE", "MOCK_ROLE", false, true, false);
+        assertEquals(List.of("GRANT MONITOR ON FUTURE CORTEX SEARCH SERVICES IN SCHEMA "
+                        + "\"MOCK_DB\".\"MOCK_SCHEMA\" TO ROLE MOCK_ROLE;"),
+                SnowflakeGrantBuilder.fromGrant(grant).getGrantStatements());
+    }
+
+    @Test
+    void cortexSearchServiceRejectsUnsupportedPrivileges() {
+        for (String privilege : List.of("SELECT", "REFERENCES")) {
+            SnowflakeGrantModel grant = new SnowflakeGrantModel(privilege, "CORTEX_SEARCH_SERVICE",
+                    "MOCK_DB.MOCK_SCHEMA.SEARCH_SERVICE", "ROLE", "MOCK_ROLE", false, false, false);
+            assertThrows(RuntimeException.class, () -> SnowflakeGrantBuilder.fromGrant(grant));
+        }
     }
 
     @Test
