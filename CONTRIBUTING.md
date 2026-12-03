@@ -240,9 +240,9 @@ a personal environment.
 If you are using external browser authentication, running integration tests would use the 
 following command.
 ```shell
-mvn failsafe:integration-test 
--Dsnowflake-authenticator=externalbrowser 
--Dsnowflake-user=<YOUR USER LOGIN NAME> 
+mvn failsafe:integration-test \ 
+-Dsnowflake-authenticator=externalbrowser \
+-Dsnowflake-user=<YOUR USER LOGIN NAME> \
 -Dsnowflake-account=<YOUR SNOWFLAKE ACCOUNT>
 ```
 
