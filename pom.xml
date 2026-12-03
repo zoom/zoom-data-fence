@@ -124,7 +124,7 @@
         <dependency>
             <groupId>net.snowflake</groupId>
             <artifactId>snowflake-jdbc-thin</artifactId>
-            <version>4.3.4</version>
+            <version>3.28.0</version>
         </dependency>
         <dependency>
             <!--Only added to solve security patching for snowflake-jdbc-thin. Can be removed once snowflake-jdbc-thin
