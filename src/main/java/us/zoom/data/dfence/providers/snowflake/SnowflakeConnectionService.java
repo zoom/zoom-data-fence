@@ -7,7 +7,6 @@ import com.zaxxer.hikari.HikariDataSource;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
-import net.snowflake.client.jdbc.SnowflakeSQLException;
 import us.zoom.data.dfence.exception.DatabaseConnectionError;
 import us.zoom.data.dfence.exception.RbacValueError;
 

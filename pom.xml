@@ -6,7 +6,7 @@
 
     <groupId>us.zoom.data</groupId>
     <artifactId>zoom-data-fence</artifactId>
-    <version>3.5.1</version>
+    <version>3.5.2</version>
     <description>
         Data warehouse security infrastructure as code.
     </description>
@@ -39,6 +39,36 @@
         <picocli.version>4.7.7</picocli.version>
         <jackson.version>2.21.7</jackson.version>
     </properties>
+    <dependencyManagement>
+        <dependencies>
+            <!-- Patched transitive versions reported by Dependabot. -->
+            <dependency>
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>3.1.7</version>
+            </dependency>
+            <dependency>
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>3.1.7</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jsoup</groupId>
+                <artifactId>jsoup</artifactId>
+                <version>1.23.2</version>
+            </dependency>
+            <dependency>
+                <groupId>io.opentelemetry</groupId>
+                <artifactId>opentelemetry-api</artifactId>
+                <version>1.67.0</version>
+            </dependency>
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-core</artifactId>
+                <version>1.5.34</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>com.google.guava</groupId>
@@ -84,7 +114,7 @@
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.5.26</version>
+            <version>1.5.34</version>
         </dependency>
         <dependency>
             <groupId>net.logstash.logback</groupId>
@@ -94,7 +124,7 @@
         <dependency>
             <groupId>net.snowflake</groupId>
             <artifactId>snowflake-jdbc-thin</artifactId>
-            <version>3.28.0</version>
+            <version>4.3.4</version>
         </dependency>
         <dependency>
             <!--Only added to solve security patching for snowflake-jdbc-thin. Can be removed once snowflake-jdbc-thin
