@@ -39,7 +39,6 @@ public class TestSnowflakeConnectionSystemTest extends SnowflakeSysTestBase {
 
         String userName = String.format("TEST_USER_%s", UUID.randomUUID().toString().replace("-", "")).toUpperCase();
         String networkPolicy = getCurrentUserNetworkPolicy();
-        String password = UUID.randomUUID().toString().replace("-", "");
         KeyPair keyPair = KeyPairGenerator.getInstance("RSA").generateKeyPair();
 
         String systemTmpDirLocation = System.getProperty("java.io.tmpdir");
@@ -54,16 +53,15 @@ public class TestSnowflakeConnectionSystemTest extends SnowflakeSysTestBase {
 
         Path privateKeyPath = writePrivateKeyToPemFile(keyPair, tmpDirPath);
 
-        lifecycleManager.getLifecycleObjects().add(SnowflakeLifecycleObject.user(
+        lifecycleManager.getLifecycleObjects().add(SnowflakeLifecycleObject.serviceUser(
                 securityadminSnowflakeConnectionProvider,
                 userName,
                 networkPolicy,
-                password,
                 keyPairPublicKeyString(keyPair)));
 
         log.info("Setting up lifecycleManager for {}", this.getClass().getSimpleName());
         lifecycleManager.setup();
-        UserAttributes userAttributes = new UserAttributes(userName, networkPolicy, password, privateKeyPath, keyPair);
+        UserAttributes userAttributes = new UserAttributes(userName, networkPolicy, privateKeyPath, keyPair);
         ctx.setAttribute("lifecycle-manager", lifecycleManager);
         ctx.setAttribute("user-attributes", userAttributes);
 
@@ -112,30 +110,7 @@ public class TestSnowflakeConnectionSystemTest extends SnowflakeSysTestBase {
     }
 
     @Test(groups = {"authTest"})
-    public void testPasswordAuth(ITestContext ctx) throws SQLException {
-        UserAttributes userAttributes = (UserAttributes) Objects.requireNonNull(ctx.getAttribute("user-attributes"));
-        String userName = userAttributes.userName();
-        String password = userAttributes.password();
-        SnowflakeConnectionProperties snowflakeConnectionProperties = new SnowflakeConnectionProperties();
-        snowflakeConnectionProperties.setUser(userName);
-        snowflakeConnectionProperties.setPassword(password);
-        snowflakeConnectionProperties.setSecurityAdminRole("PUBLIC");
-        snowflakeConnectionProperties.setSysAdminRole("PUBLIC");
-        SnowflakeProviderConfigModel snowflakeProviderConfigModel = new SnowflakeProviderConfigModel();
-        snowflakeProviderConfigModel.setConnectionProperties(snowflakeConnectionProperties);
-        snowflakeProviderConfigModel.setConnectionString(String.format(
-                "jdbc:snowflake://%s.snowflakecomputing.com/",
-                snowflakeAccount));
-        SnowflakeConnectionService snowflakeConnectionService = new SnowflakeConnectionService(
-                snowflakeProviderConfigModel);
-        try (Connection connection = snowflakeConnectionService.connection()) {
-            connection.createStatement().execute("SELECT 1");
-        }
-    }
-
-
-    @Test(groups = {"authTest"})
-    public void testPatAuth(ITestContext ctx) throws SQLException, InterruptedException {
+    public void testProgrammaticAccessTokenAuth(ITestContext ctx) throws SQLException, InterruptedException {
         UserAttributes userAttributes = (UserAttributes) Objects.requireNonNull(ctx.getAttribute("user-attributes"));
         String userName = userAttributes.userName();
         String token = null;
@@ -241,7 +216,6 @@ public class TestSnowflakeConnectionSystemTest extends SnowflakeSysTestBase {
     public record UserAttributes(
             String userName,
             String networkPolicy,
-            String password,
             Path privateKeyPath,
             KeyPair keyPair) {
     }
