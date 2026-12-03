@@ -6,7 +6,7 @@
 
     <groupId>us.zoom.data</groupId>
     <artifactId>zoom-data-fence</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
     <description>
         Data warehouse security infrastructure as code.
     </description>
@@ -123,7 +123,14 @@
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcpkix-jdk18on</artifactId>
-            <version>1.84</version>
+            <version>1.85</version>
+        </dependency>
+        <!-- Pinned so it matches bcprov/bcpkix: snowflake-jdbc-thin otherwise pulls an older bcutil,
+             and mixed BouncyCastle versions fail at provider load (NoSuchFieldError). -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcutil-jdk18on</artifactId>
+            <version>1.85</version>
         </dependency>
         <dependency>
             <groupId>jakarta.validation</groupId>

@@ -96,8 +96,9 @@ roles:
         privileges: [usage]
 ```
 
-`OPERATE` and `OWNERSHIP` are also supported. `include-all` and `include-future` apply
-through the normal Data Fence wildcard rules.
+`OPERATE`, `MONITOR`, and `OWNERSHIP` are also supported. `include-all` and `include-future` apply
+through the normal Data Fence wildcard rules. `MONITOR` grants read-only access to the service's
+refresh history and request logs.
 
 ## Role with Wildcard Grants
 Most of the time, we don't want to define every single grant. Instead, we want to 
