@@ -125,7 +125,7 @@ The default build configuration will not run the "generate-sources" maven lifecy
 
 You can manage this by running `mvn generate-sources` yourself in the CLI. However, this
 can get confusing when you forget to run it and you wonder why your tests are failing or
-the tests succeeded when they should have failed because you changed somethings.
+the tests succeeded when they should have failed because you changed something.
 
 IntelliJ should fix this. However, it has been a known issue for years
 ([IDEA-311896](https://youtrack.jetbrains.com/issue/IDEA-311896/automatically-run-generate-sources-before-build), [IDEA-225223](https://youtrack.jetbrains.com/issue/IDEA-225223/Maven-Generate-source-and-update-folders-before-build))
