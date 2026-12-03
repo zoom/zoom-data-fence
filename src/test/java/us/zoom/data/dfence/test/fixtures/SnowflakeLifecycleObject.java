@@ -84,17 +84,16 @@ public class SnowflakeLifecycleObject implements LifecycleObject {
         );
     }
 
-    public static LifecycleObject user(
+    public static LifecycleObject serviceUser(
             SnowflakeConnectionProvider snowflakeConnectionProvider, 
             String userName, 
             String networkPolicy, 
-            String password, 
             String rsaPublicKey) {
         return new SnowflakeLifecycleObject(
                 snowflakeConnectionProvider,
                 String.format(
-                        "CREATE USER %s NETWORK_POLICY = '%s' PASSWORD = '%s' RSA_PUBLIC_KEY = '%s'",
-                        userName, networkPolicy, password, rsaPublicKey),
+                        "CREATE USER %s TYPE = SERVICE NETWORK_POLICY = '%s' RSA_PUBLIC_KEY = '%s'",
+                        userName, networkPolicy, rsaPublicKey),
                 String.format("DROP USER IF EXISTS %s", userName)
         );
     }

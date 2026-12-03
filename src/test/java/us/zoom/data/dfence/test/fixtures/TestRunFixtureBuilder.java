@@ -102,7 +102,7 @@ public class TestRunFixtureBuilder {
                         CREATE OR REPLACE PROCEDURE "%s"."%s"."%s"(from_table STRING, to_table STRING, count INT)
                           RETURNS STRING
                           LANGUAGE PYTHON
-                          RUNTIME_VERSION = '3.9'
+                          RUNTIME_VERSION = '3.14'
                           PACKAGES = ('snowflake-snowpark-python')
                           HANDLER = 'run'
                         AS
@@ -127,7 +127,7 @@ public class TestRunFixtureBuilder {
                         CREATE OR REPLACE PROCEDURE "%s"."%s"."%s"()
                           RETURNS STRING
                           LANGUAGE PYTHON
-                          RUNTIME_VERSION = '3.9'
+                          RUNTIME_VERSION = '3.14'
                           PACKAGES = ('snowflake-snowpark-python')
                           HANDLER = 'run'
                         AS
